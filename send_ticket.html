@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>MIS Help Desk | Send Ticket</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffe0;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --border: #d9dee4;
+      --accent: #2469a8;
+      --accent2: #1f5a7d;
+      --accent3: #5b6af0;
+      --text: #24292f;
+      --muted: #6b7280;
+      --radius: 16px;
+      --shadow: 0 16px 40px rgba(36, 41, 47, 0.08);
+    }
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('images/ctu.jpg') no-repeat center center;
+      background-size: contain;
+      filter: blur(1px);
+      opacity: 0.3;
+      z-index: -1;
+    }
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    header {
+      padding: 2.5rem 0 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-badge {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .logo-text {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .logo-text small {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .back-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.1rem;
+      border-radius: 100px;
+      transition: all 0.2s;
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(4px);
+    }
+    .back-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.7);
+    }
+    .nav-glass-holder {
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(12px);
+      border-radius: 60px;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+    .nav-glass-holder:hover {
+      background: rgba(255, 255, 255, 0.45);
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: #2c3e4e;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      transition: all 0.2s;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      background: transparent;
+      backdrop-filter: blur(4px);
+    }
+    .nav-link:hover {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.6);
+      transform: translateY(-1px);
+    }
+    .nav-link.active {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      font-weight: 600;
+    }
+    .page-title {
+      margin-bottom: 2.5rem;
+    }
+    .page-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+    .page-title h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+    }
+    .page-title h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+    .form-section {
+      margin-bottom: 2rem;
+    }
+    .form-section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .form-group:last-child { margin-bottom: 0; }
+    label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    input, select, textarea {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+      backdrop-filter: blur(10px);
+    }
+    input::placeholder, textarea::placeholder {
+      color: #a0a3b8;
+      font-weight: 400;
+      opacity: 0.65;
+      transition: opacity 0.2s ease;
+    }
+    input:focus::placeholder, textarea:focus::placeholder { opacity: 0.4; }
+    input::-moz-placeholder, textarea::-moz-placeholder { color: #a0a3b8; opacity: 0.65; }
+    ::-webkit-input-placeholder { color: #a0a3b8; opacity: 0.65 !important; }
+    input:-ms-input-placeholder, textarea:-ms-input-placeholder { color: #a0a3b8; opacity: 0.65; }
+    select:invalid { color: #a0a3b8; opacity: 0.65; }
+    select option[value=""][disabled] { color: #a0a3b8; opacity: 0.65; }
+    select:valid { color: var(--text); opacity: 1; }
+    select option { color: var(--text); opacity: 1; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(91,106,240,0.15);
+    }
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%237878a0' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+    }
+    select option { background: var(--card); }
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.6;
+    }
+    .priority-row {
+      display: flex;
+      gap: 0.8rem;
+    }
+    .priority-option input[type="radio"] { display: none; }
+    .priority-option label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      padding: 0.6rem 1.2rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+      color: var(--muted);
+    }
+    .priority-option input:checked + label {
+      border-color: var(--p-color);
+      background: color-mix(in srgb, var(--p-color) 12%, transparent);
+      color: var(--p-color);
+    }
+    .p-normal { --p-color: var(--accent3); }
+    .p-high { --p-color: #f0a94e; }
+    .p-urgent { --p-color: var(--accent2); }
+    .priority-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--p-color);
+    }
+    .submit-btn {
+      width: 100%;
+      margin-top: 2rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 1rem 2rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .submit-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+    .submit-btn:active { transform: translateY(0); }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .header-right {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .nav-glass-holder {
+        flex: 1;
+        overflow-x: auto;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <header>
+    <div class="logo-area">
+      <img src="images/logo.jpg" alt="MIS Help Desk logo" class="logo-badge" onerror="this.style.display='none'">
+      <div class="logo-text">MIS Help Desk <small>IT Support Portal</small></div>
+    </div>
+    <div class="header-right">
+      <div class="nav-glass-holder">
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="send_ticket.html" class="nav-link active">Create</a>
+          <a href="search.php" class="nav-link">Search</a>
+          <a href="delete.php" class="nav-link">Delete</a>
+          <a href="diy_corner.html" class="nav-link">DIY Corner</a>
+          <a href="viewguide.php" class="nav-link">Guides</a>
+        </div>
+      </div>
+      <a href="index.html" class="back-btn">Back</a>
+    </div>
+  </header>
+
+  <div class="page-title">
+    <div class="page-tag">Submit Request</div>
+    <h1>Create a <span>Support Ticket</span></h1>
+  </div>
+
+  <div class="form-card">
+    <form action="create.php" method="post">
+      <div class="form-section">
+        <div class="form-section-label">Issue Details</div>
+        <div class="form-group">
+          <label>Problem Title</label>
+          <input type="text" name="issue" placeholder="e.g. Printer not connecting to network" required>
+        </div>
+        <div class="form-group">
+          <label>Problem Description</label>
+          <textarea name="desc" placeholder="Describe the issue in detail — when it started, what you've tried, etc."></textarea>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-label">Your Information</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="fname" placeholder="Juan" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="lname" placeholder="dela Cruz" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="juan@university.edu.ph" required>
+        </div>
+        <div class="form-group">
+          <label>Contact Number</label>
+          <input type="text" name="phone_no" placeholder="09XX-XXX-XXXX" required>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-label">Ticket Settings</div>
+        <div class="form-group">
+          <label>Department</label>
+          <select name="dept" required>
+            <option value="" disabled selected>Select your department</option>
+            <option value="1">College of Education</option>
+            <option value="2">College of Agriculture</option>
+            <option value="3">College of Forestry</option>
+            <option value="4">College of Hospitality and Tourism</option>
+            <option value="5">College of Arts and Science</option>
+            <option value="6">Registrar's Office</option>
+            <option value="7">Administrative Office</option>
+            <option value="8">Cashier's / Accounting Office</option>
+            <option value="9">College of Technology and Engineering</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Priority Level</label>
+          <div class="priority-row">
+            <div class="priority-option p-normal">
+              <input type="radio" name="priority" id="p-normal" value="Normal" checked>
+              <label for="p-normal"><span class="priority-dot"></span>Normal</label>
+            </div>
+            <div class="priority-option p-high">
+              <input type="radio" name="priority" id="p-high" value="High">
+              <label for="p-high"><span class="priority-dot"></span>High</label>
+            </div>
+            <div class="priority-option p-urgent">
+              <input type="radio" name="priority" id="p-urgent" value="Urgent">
+              <label for="p-urgent"><span class="priority-dot"></span>Urgent</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit Ticket</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

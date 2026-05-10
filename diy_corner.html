@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>MIS Help Desk | DIY Corner</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffe0;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --border: #d9dee4;
+      --accent: #2469a8;
+      --accent2: #1f5a7d;
+      --text: #24292f;
+      --muted: #6b7280;
+      --radius: 16px;
+      --shadow: 0 16px 40px rgba(36, 41, 47, 0.08);
+    }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('images/ctu.jpg') no-repeat center center;
+      background-size: contain;
+      filter: blur(1px);
+      opacity: 0.3;
+      z-index: -1;
+    }
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    header {
+      padding: 2.5rem 0 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-badge {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .logo-text {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .logo-text small {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .back-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.1rem;
+      border-radius: 100px;
+      transition: all 0.2s;
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(4px);
+    }
+    .back-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.7);
+    }
+    .nav-glass-holder {
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(12px);
+      border-radius: 60px;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+    .nav-glass-holder:hover {
+      background: rgba(255, 255, 255, 0.45);
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: #2c3e4e;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      transition: all 0.2s;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      background: transparent;
+    }
+    .nav-link:hover {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.6);
+      transform: translateY(-1px);
+    }
+    .nav-link.active {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      font-weight: 600;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .page-title {
+      margin-bottom: 2.5rem;
+      max-width: 760px;
+    }
+    .page-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+    .page-title h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+    }
+    .page-title h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-title p {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.8rem;
+      line-height: 1.6;
+    }
+    .form-card {
+      max-width: 760px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+    .form-section {
+      margin-bottom: 2rem;
+    }
+    .form-section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+    label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    input, textarea {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+      backdrop-filter: blur(10px);
+    }
+    input::placeholder, textarea::placeholder {
+      color: #a0a3b8;
+      font-weight: 400;
+      opacity: 0.65;
+      transition: opacity 0.2s ease;
+    }
+    input:focus::placeholder, textarea:focus::placeholder {
+      opacity: 0.4;
+    }
+    input::-moz-placeholder, textarea::-moz-placeholder {
+      color: #a0a3b8;
+      opacity: 0.65;
+    }
+    ::-webkit-input-placeholder {
+      color: #a0a3b8;
+      opacity: 0.65 !important;
+    }
+    input:-ms-input-placeholder, textarea:-ms-input-placeholder {
+      color: #a0a3b8;
+      opacity: 0.65;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(36,105,168,0.15);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 180px;
+      line-height: 1.7;
+    }
+    .hint {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+    .submit-btn {
+      width: 100%;
+      margin-top: 2rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 1rem 2rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .submit-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .header-right {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .nav-glass-holder {
+        flex: 1;
+        overflow-x: auto;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+      .wrapper { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <header>
+    <div class="logo-area">
+      <img src="images/logo.jpg" alt="MIS Help Desk logo" class="logo-badge" onerror="this.style.display='none'">
+      <div class="logo-text">MIS Help Desk <small>IT Support Portal</small></div>
+    </div>
+    <div class="header-right">
+      <div class="nav-glass-holder">
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="send_ticket.html" class="nav-link">Create</a>
+          <a href="search.php" class="nav-link">Search</a>
+          <a href="delete.php" class="nav-link">Delete</a>
+          <a href="diy_corner.html" class="nav-link active">DIY Corner</a>
+          <a href="viewguide.php" class="nav-link">Guides</a>
+        </div>
+      </div>
+      <a href="index.html" class="back-btn">Back</a>
+    </div>
+  </header>
+
+  <div class="page-title">
+    <div class="page-tag">04 — Contribute</div>
+    <h1>DIY <span>Corner</span></h1>
+    <p>Share your troubleshooting knowledge with the rest of the organization.<br>Your guide will be added to the repository for everyone to use.</p>
+  </div>
+
+  <div class="form-card">
+    <form action="diy.php" method="post">
+      <div class="form-section">
+        <div class="form-section-label">Guide Information</div>
+        <div class="form-group">
+          <label>Problem / Issue Title</label>
+          <input type="text" name="a" placeholder="e.g. Wi-Fi keeps disconnecting on Windows 11" required>
+          <div class="hint">Be specific — a clear title helps others find your guide.</div>
+        </div>
+        <div class="form-group">
+          <label>Troubleshooting Instructions</label>
+          <textarea name="b" placeholder="Step 1: Open Settings → Network &amp; Internet&#10;Step 2: Click on Wi-Fi then Manage Known Networks&#10;Step 3: Select your network and click 'Forget'&#10;Step 4: Reconnect by entering your password again" required></textarea>
+          <div class="hint">Write step-by-step instructions. Number each step for clarity.</div>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn">Publish Guide →</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>
