@@ -4,126 +4,172 @@
   <title>MIS Help Desk</title>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #ffffe0;
-      --surface: #ffffff;
-      --card: #ffffff;
-      --border: #d9dee4;
-      --accent: #2469a8;
-      --accent2: #1f5a7d;
-      --text: #24292f;
-      --muted: #6b7280;
-      --radius: 16px;
-      --shadow: 0 16px 40px rgba(36, 41, 47, 0.08);
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
+
+    :root {
+      --bg: linear-gradient(135deg, #f8fafc, #e2e8f0);
+      --surface: rgba(255,255,255,0.75);
+      --border: rgba(255,255,255,0.4);
+      --accent: #2469a8;
+      --accent2: #0ea5e9;
+      --text: #1e293b;
+      --muted: #64748b;
+      --radius: 18px;
+    }
+
     body {
       font-family: 'Syne', sans-serif;
       background: var(--bg);
-      color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
     }
+
+    /* Background Image */
     body::before {
       content: '';
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       background: url('images/ctu.jpg') no-repeat center center;
-      background-size: contain;
-      filter: blur(1px);
-      opacity: 0.3;
-      z-index: -1;
+      background-size: cover;
+      opacity: 0.08;
+      z-index: -3;
     }
+
+    /* Floating Glow */
+    body::after {
+      content: '';
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: rgba(56,189,248,0.18);
+      border-radius: 50%;
+      top: -150px;
+      right: -100px;
+      filter: blur(100px);
+      z-index: -2;
+      animation: floatBlob 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBlob {
+      from {
+        transform: translateY(0px);
+      }
+      to {
+        transform: translateY(40px);
+      }
+    }
+
     .wrapper {
-      position: relative;
-      z-index: 1;
-      max-width: 1040px;
-      margin: 0 auto;
+      max-width: 1150px;
+      margin: auto;
       padding: 2rem;
+      position: relative;
+      z-index: 2;
     }
+
+    /* HEADER */
     .top-bar {
-      padding: 1.25rem 0 1rem;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
       flex-wrap: wrap;
       gap: 1rem;
-      border-bottom: 1px solid rgba(36, 41, 47, 0.08);
-      margin-bottom: 1.2rem;
     }
+
     .logo-area {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 1rem;
     }
-    .header-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .clock-pill {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: #1f5a7d;
-      background: rgba(36, 105, 168, 0.08);
-      border: 1px solid rgba(36, 105, 168, 0.16);
-      padding: 0.5rem 0.95rem;
-      border-radius: 999px;
-    }
+
     .logo-badge {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
+      width: 70px;
+      height: 70px;
+      border-radius: 18px;
       object-fit: cover;
-      display: block;
-      border: 1px solid var(--border);
+      border: 2px solid rgba(255,255,255,0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
     }
+
     .logo-text {
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 1.2rem;
+      font-weight: 800;
     }
+
     .logo-text small {
       display: block;
       font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.12em;
     }
-    .hero {
-      padding: 1rem 0 2rem;
-      max-width: 680px;
-    }
-    .hero-tag {
-      display: inline-block;
+
+    /* CLOCK */
+    .clock-pill {
       font-family: 'DM Mono', monospace;
-      font-size: 2rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent2);
-      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      color: white;
+      background: linear-gradient(90deg,#2469a8,#0ea5e9);
+      padding: 0.8rem 1.3rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(36,105,168,0.3);
     }
+
+    /* HERO */
+    .hero {
+      margin-bottom: 3rem;
+      max-width: 700px;
+    }
+
+    .hero-tag {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg,#2469a8,#0ea5e9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
     .hero p {
       font-family: 'DM Mono', monospace;
-      font-size: 0.95rem;
-      color: black;
-      max-width: 560px;
+      color: #334155;
+      line-height: 1.9;
+      font-size: 1rem;
     }
+
+    /* GRID */
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      padding-bottom: 3rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
     }
+
+    /* CARD */
     .menu-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.4);
       border-radius: var(--radius);
       padding: 1.7rem;
       text-decoration: none;
@@ -131,142 +177,322 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      animation: fadeUp 0.6s ease forwards;
     }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg,#2469a8,#0ea5e9);
+    }
+
     .menu-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-8px) scale(1.02);
       border-color: var(--accent);
-      box-shadow: 0 20px 40px rgba(36, 41, 47, 0.12);
+      box-shadow:
+      0 12px 40px rgba(36,105,168,0.2),
+      0 0 20px rgba(36,105,168,0.12);
     }
-    .card-icon {
-      width: 44px;
-      height: 44px;
-      background: rgba(36, 105, 168, 0.08);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
     .card-num {
       font-family: 'DM Mono', monospace;
       font-size: 0.72rem;
-      color: var(--accent2);
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.15em;
+      color: var(--accent);
     }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(36,105,168,0.08);
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+
     .card-title {
-      font-size: 1.12rem;
+      font-size: 1.2rem;
       font-weight: 700;
     }
+
     .card-desc {
       font-family: 'DM Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.7;
     }
+
     .card-arrow {
       margin-top: auto;
-      color: var(--accent);
-      font-size: 1.2rem;
       align-self: flex-end;
-      transition: transform 0.18s ease;
+      font-size: 1.2rem;
+      color: var(--accent);
+      transition: transform 0.2s ease;
     }
-    .menu-card:hover .card-arrow { transform: translateX(3px); }
+
+    .menu-card:hover .card-arrow {
+      transform: translateX(5px);
+    }
+
+    /* FOOTER */
     footer {
-      padding: 1.5rem 0;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(0,0,0,0.08);
       text-align: center;
       font-family: 'DM Mono', monospace;
       font-size: 0.75rem;
       color: var(--muted);
     }
+
+    /* MOBILE */
     @media (max-width: 768px) {
-      .top-bar { flex-direction: column; align-items: stretch; }
-      .hero-tag { font-size: 1.5rem; }
+
+      .wrapper {
+        padding: 1.2rem;
+      }
+
+      .hero-tag {
+        font-size: 2rem;
+      }
+
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .clock-pill {
+        width: 100%;
+        text-align: center;
+      }
     }
+
   </style>
 </head>
+
 <body>
+
 <div class="wrapper">
+
+  <!-- HEADER -->
   <header class="top-bar">
+
     <div class="logo-area">
-      <img src="images/logo.jpg" alt="MIS Help Desk logo" class="logo-badge">
+      <img src="images/logo.jpg" alt="MIS Logo" class="logo-badge">
+
       <div class="logo-text">
         MIS Help Desk
-        <small>IT Support Portal</small>
+        <small>IT SUPPORT PORTAL</small>
       </div>
     </div>
-    <div class="header-meta">
-      <span class="clock-pill" id="liveClock">Loading...</span>
+
+    <div class="clock-pill" id="liveClock">
+      Loading...
     </div>
+
   </header>
 
+  <!-- HERO -->
   <section class="hero">
-    <div class="hero-tag">Welcome to the MIS Help Desk</div>
-    <p>Submit tickets, track issues, and access self-troubleshooting guides — all in one place.</p>
+    <div class="hero-tag">
+      Welcome to the MIS Help Desk
+    </div>
+
+    <p>
+      Submit tickets, track issues, and access self-troubleshooting guides —
+      all in one modern platform designed for efficient IT support and faster
+      technical assistance.
+    </p>
   </section>
 
+  <!-- MENU -->
   <div class="menu-grid">
+
     <a href="send_ticket.html" class="menu-card">
+
       <div class="card-num">Submit</div>
-      <div class="card-icon">🎫</div>
-      <div class="card-title">Create a Ticket</div>
-      <div class="card-desc">File an IT support request and get help from the MIS team.</div>
-      <div class="card-arrow">Go</div>
+
+      <div class="card-icon">
+        <i class="fa-solid fa-ticket"></i>
+      </div>
+
+      <div class="card-title">
+        Create a Ticket
+      </div>
+
+      <div class="card-desc">
+        File an IT support request and get help from the MIS team.
+      </div>
+
+      <div class="card-arrow">
+        →
+      </div>
+
     </a>
 
     <a href="search.php" class="menu-card">
+
       <div class="card-num">Lookup</div>
-      <div class="card-icon">🔍</div>
-      <div class="card-title">Search a Ticket</div>
-      <div class="card-desc">Search your ticket by ID to check status and details.</div>
-      <div class="card-arrow">Go</div>
+
+      <div class="card-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+
+      <div class="card-title">
+        Search a Ticket
+      </div>
+
+      <div class="card-desc">
+        Search your ticket by ID to check status and details.
+      </div>
+
+      <div class="card-arrow">
+        →
+      </div>
+
     </a>
 
     <a href="delete.php" class="menu-card">
+
       <div class="card-num">Remove</div>
-      <div class="card-icon">🗑️</div>
-      <div class="card-title">Delete a Ticket</div>
-      <div class="card-desc">Remove an existing ticket from the system by ID.</div>
-      <div class="card-arrow">Go</div>
+
+      <div class="card-icon">
+        <i class="fa-solid fa-trash"></i>
+      </div>
+
+      <div class="card-title">
+        Delete a Ticket
+      </div>
+
+      <div class="card-desc">
+        Remove an existing ticket from the system by ID.
+      </div>
+
+      <div class="card-arrow">
+        →
+      </div>
+
     </a>
 
     <a href="update_ticket.php" class="menu-card">
+
       <div class="card-num">Edit</div>
-      <div class="card-icon">✏️</div>
-      <div class="card-title">Update Ticket</div>
-      <div class="card-desc">Change ticket details after it has been created.</div>
-      <div class="card-arrow">Go</div>
+
+      <div class="card-icon">
+        <i class="fa-solid fa-pen"></i>
+      </div>
+
+      <div class="card-title">
+        Update Ticket
+      </div>
+
+      <div class="card-desc">
+        Change ticket details after it has been created.
+      </div>
+
+      <div class="card-arrow">
+        →
+      </div>
+
     </a>
 
     <a href="diy_corner.html" class="menu-card">
+
       <div class="card-num">Contribute</div>
-      <div class="card-icon">🛠️</div>
-      <div class="card-title">DIY Corner</div>
-      <div class="card-desc">Add your own self-troubleshooting guides to help others.</div>
-      <div class="card-arrow">Go</div>
+
+      <div class="card-icon">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+      </div>
+
+      <div class="card-title">
+        DIY Corner
+      </div>
+
+      <div class="card-desc">
+        Add your own self-troubleshooting guides to help others.
+      </div>
+
+      <div class="card-arrow">
+        →
+      </div>
+
     </a>
 
     <a href="viewguide.php" class="menu-card">
+
       <div class="card-num">Explore</div>
-      <div class="card-icon">📚</div>
-      <div class="card-title">Troubleshooting Guides</div>
-      <div class="card-desc">Browse the repository of self-help troubleshooting guides.</div>
-      <div class="card-arrow">Go</div>
+
+      <div class="card-icon">
+        <i class="fa-solid fa-book"></i>
+      </div>
+
+      <div class="card-title">
+        Troubleshooting Guides
+      </div>
+
+      <div class="card-desc">
+        Browse the repository of self-help troubleshooting guides.
+      </div>
+
+      <div class="card-arrow">
+        →
+      </div>
+
     </a>
+
   </div>
 
-  <footer>© 2025 MIS Help Desk — Management Information Systems</footer>
+  <!-- FOOTER -->
+  <footer>
+    © 2025 MIS Help Desk — Management Information Systems
+  </footer>
+
 </div>
+
 <script>
+
   function updateClock() {
+
     const now = new Date();
-    const options = { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true };
-    document.getElementById('liveClock').textContent = now.toLocaleTimeString('en-US', options);
+
+    const options = {
+      hour: 'numeric',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    };
+
+    document.getElementById('liveClock').textContent =
+      now.toLocaleTimeString('en-US', options);
   }
+
   updateClock();
+
   setInterval(updateClock, 1000);
+
 </script>
+
 </body>
 </html>

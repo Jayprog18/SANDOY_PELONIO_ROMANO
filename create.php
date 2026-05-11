@@ -1,5 +1,6 @@
 <?php
 $connection = new mysqli("localhost", "root", "", "finalproject");
+
 if ($connection->connect_error) {
     die("Connection failed: " . $connection->connect_error);
 }
@@ -17,241 +18,339 @@ $phone = trim($_POST["phone_no"]);
 $priority = trim($_POST["priority"]);
 $desc = trim($_POST["desc"]);
 
-$stmt = $connection->prepare("INSERT INTO tickets (name, email, issue, dept, phone_no, priority, description) VALUES (?, ?, ?, ?, ?, ?, ?)");
+$stmt = $connection->prepare("
+    INSERT INTO tickets (name, email, issue, dept, phone_no, priority, description)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+");
+
 $stmt->bind_param("sssssss", $name, $email, $issue, $dept, $phone, $priority, $desc);
+
 $success = $stmt->execute();
 $ticket_id = $success ? $connection->insert_id : null;
 $error = $success ? null : $stmt->error;
+
 $stmt->close();
 $connection->close();
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <title>MIS Help Desk | Ticket Created</title>
+
+  <title>MIS Help Desk | Ticket Status</title>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #ffffe0;
-      --surface: #ffffff;
-      --card: #ffffff;
-      --border: #d9dee4;
-      --accent: #2469a8;
-      --accent2: #1f5a7d;
-      --accent3: #5b6af0;
-      --text: #24292f;
-      --muted: #6b7280;
-      --radius: 16px;
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
     }
-    body {
-      font-family: 'Syne', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-top: 80px;
+
+    :root{
+      --bg: linear-gradient(135deg,#f8fafc,#e2e8f0);
+      --card: rgba(255,255,255,0.75);
+      --accent:#2469a8;
+      --accent2:#0ea5e9;
+      --text:#1e293b;
+      --muted:#64748b;
+      --radius:22px;
     }
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: url('images/ctu.jpg') no-repeat center center;
-      background-size: contain;
-      filter: blur(1px);
-      opacity: 0.3;
-      z-index: -1;
+
+    body{
+      font-family:'Syne',sans-serif;
+      background:var(--bg);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+      padding-top:90px;
     }
-    .logo-area {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:url('images/ctu.jpg') no-repeat center center;
+      background-size:cover;
+      opacity:0.08;
+      z-index:-2;
     }
-    .logo-badge {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      object-fit: cover;
-      display: block;
-      border: 1px solid var(--border);
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:450px;
+      height:450px;
+      background:rgba(14,165,233,0.18);
+      border-radius:50%;
+      top:-120px;
+      right:-120px;
+      filter:blur(100px);
+      z-index:-1;
     }
-    .logo-text {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.2;
+
+    /* ===== NAVBAR ===== */
+
+    .navbar{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+
+      padding:1rem 2rem;
+
+      background:rgba(255,255,255,0.4);
+      backdrop-filter:blur(14px);
+
+      border-bottom:1px solid rgba(0,0,0,0.05);
+
+      z-index:10;
     }
-    .logo-text small {
-      display: block;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      color: var(--muted);
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:0.8rem;
     }
-    .card {
-      position: relative;
-      z-index: 1;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 3rem;
-      max-width: 480px;
-      width: 90%;
-      text-align: center;
+
+    .logo-area img{
+      width:45px;
+      height:45px;
+      border-radius:12px;
     }
-    .icon { font-size: 3.5rem; margin-bottom: 1.5rem; }
-    .tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent3);
-      margin-bottom: 0.8rem;
+
+    .logo-text{
+      font-weight:800;
+      color:#1e293b;
     }
-    h1 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      letter-spacing: -1px;
-      margin-bottom: 0.8rem;
+
+    .logo-text small{
+      display:block;
+      font-family:'DM Mono',monospace;
+      font-size:0.65rem;
+      color:#64748b;
+      text-transform:uppercase;
+      letter-spacing:0.12em;
     }
-    .ticket-id {
-      background: rgba(91,106,240,0.1);
-      border: 1px solid rgba(91,106,240,0.25);
-      border-radius: 10px;
-      padding: 1rem 1.5rem;
-      margin: 1.5rem 0;
-      font-family: 'DM Mono', monospace;
+
+    .nav-glass{
+      display:flex;
+      gap:0.3rem;
+      flex-wrap:wrap;
+
+      background:rgba(255,255,255,0.3);
+      backdrop-filter:blur(12px);
+
+      padding:0.4rem;
+      border-radius:999px;
+
+      border:1px solid rgba(255,255,255,0.4);
     }
-    .ticket-id small {
-      display: block;
-      font-size: 0.65rem;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
+
+    .nav-link{
+      text-decoration:none;
+      font-family:'DM Mono',monospace;
+      font-size:0.72rem;
+      color:#475569;
+
+      padding:0.6rem 1rem;
+      border-radius:999px;
+
+      transition:0.25s ease;
     }
-    .ticket-id strong {
-      font-size: 2rem;
-      color: var(--accent);
-      letter-spacing: -1px;
+
+    .nav-link:hover{
+      background:rgba(255,255,255,0.7);
+      color:#2469a8;
+      transform:translateY(-2px);
     }
-    p {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
+
+    .back-btn{
+      text-decoration:none;
+      font-family:'DM Mono',monospace;
+      font-size:0.7rem;
+
+      color:white;
+      background:linear-gradient(135deg,#2469a8,#0ea5e9);
+
+      padding:0.65rem 1.2rem;
+      border-radius:999px;
+
+      box-shadow:0 10px 25px rgba(36,105,168,0.25);
     }
-    .progress {
-      width: 100%;
-      height: 4px;
-      background: var(--border);
-      border-radius: 100px;
-      overflow: hidden;
-      margin-bottom: 2rem;
+
+    .back-btn:hover{
+      transform:translateY(-2px);
     }
-    .progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent3));
-      border-radius: 100px;
-      width: 0;
-      animation: fill 1.2s ease forwards;
+
+    /* ===== CARD ===== */
+
+    .card{
+      width:90%;
+      max-width:520px;
+
+      background:var(--card);
+      backdrop-filter:blur(18px);
+
+      border-radius:var(--radius);
+      padding:3rem 2.5rem;
+
+      text-align:center;
+
+      box-shadow:0 20px 50px rgba(0,0,0,0.08);
     }
-    @keyframes fill { to { width: 100%; } }
-    .home-btn {
-      display: inline-block;
-      text-decoration: none;
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: white;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      padding: 0.85rem 2rem;
-      border-radius: 10px;
-      transition: opacity 0.2s;
+
+    .icon{
+      font-size:3rem;
+      margin-bottom:1rem;
     }
-    .home-btn:hover { opacity: 0.9; }
-    .error-card { border-color: rgba(224,92,122,0.4); }
-    .error-card h1 { color: var(--accent2); }
-    .nav-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 2rem;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+
+    .tag{
+      font-family:'DM Mono',monospace;
+      font-size:0.7rem;
+      letter-spacing:0.2em;
+      text-transform:uppercase;
+      color:var(--accent);
+      margin-bottom:0.8rem;
     }
-    .nav-links {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
+
+    h1{
+      font-size:2rem;
+      font-weight:800;
+      margin-bottom:1rem;
     }
-    .nav-link {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 0.4rem 0.8rem;
-      border-radius: 6px;
-      transition: all 0.2s;
-      border: 1px solid transparent;
+
+    p{
+      font-family:'DM Mono',monospace;
+      font-size:0.85rem;
+      color:var(--muted);
+      line-height:1.7;
+      margin-bottom:1.5rem;
     }
-    .nav-link:hover {
-      color: var(--text);
-      background: var(--surface);
-      border-color: var(--border);
+
+    .ticket{
+      background:rgba(36,105,168,0.08);
+      border:1px solid rgba(36,105,168,0.2);
+      padding:1.2rem;
+      border-radius:14px;
+      margin:1.5rem 0;
     }
-    body { padding-top: 80px; }
+
+    .ticket small{
+      font-family:'DM Mono',monospace;
+      font-size:0.65rem;
+      color:var(--muted);
+      text-transform:uppercase;
+      display:block;
+      margin-bottom:0.3rem;
+    }
+
+    .ticket strong{
+      font-size:2rem;
+      color:var(--accent);
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:1rem;
+      padding:0.9rem 2rem;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:700;
+      color:white;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      opacity:0.9;
+    }
+
   </style>
+
 </head>
+
 <body>
-<div class="nav-bar">
+
+<!-- NAVBAR -->
+<header class="navbar">
+
   <div class="logo-area">
-    <img src="images/logo.jpg" alt="MIS Help Desk logo" class="logo-badge">
-    <div class="logo-text">MIS Help Desk <small>IT Support Portal</small></div>
+    <img src="images/logo.jpg">
+    <div class="logo-text">
+      MIS Help Desk
+      <small>IT SUPPORT PORTAL</small>
+    </div>
   </div>
-  <div class="nav-links">
+
+  <nav class="nav-glass">
     <a href="index.html" class="nav-link">Home</a>
     <a href="send_ticket.html" class="nav-link">Create</a>
     <a href="search.php" class="nav-link">Search</a>
+    <a href="update_ticket.php" class="nav-link">Update</a>
     <a href="delete.php" class="nav-link">Delete</a>
-    <a href="diy_corner.html" class="nav-link">DIY Corner</a>
+    <a href="diy_corner.html" class="nav-link">DIY</a>
     <a href="viewguide.php" class="nav-link">Guides</a>
+  </nav>
+
+  <a href="index.html" class="back-btn">← Back</a>
+
+</header>
+
+<!-- CARD -->
+<div class="card <?= $success ? '' : 'error' ?>">
+
+<?php if ($success): ?>
+
+  <div class="icon">
+    <i class="fa-regular fa-circle-check"></i>
   </div>
+  <div class="tag">Ticket Submitted</div>
+
+  <h1>Success!</h1>
+
+  <p>Your request has been recorded. Save your Ticket ID below.</p>
+
+  <div class="ticket">
+    <small>Your Ticket ID</small>
+    <strong>#<?= str_pad($ticket_id, 4, '0', STR_PAD_LEFT) ?></strong>
+  </div>
+
+  <a href="index.html" class="btn">Back to Home →</a>
+
+<?php else: ?>
+
+  <div class="icon">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+  </div>
+  <div class="tag">Error</div>
+
+  <h1>Submission Failed</h1>
+
+  <p><?= htmlspecialchars($error) ?></p>
+
+  <a href="send_ticket.html" class="btn">Try Again</a>
+
+<?php endif; ?>
+
 </div>
-<div class="card <?= $success ? '' : 'error-card' ?>">
-  <?php if ($success): ?>
-    <div class="icon">✅</div>
-    <div class="tag">Ticket Submitted</div>
-    <h1>You're all set!</h1>
-    <div class="ticket-id">
-      <small>Your Ticket ID</small>
-      <strong>#<?= str_pad($ticket_id, 4, '0', STR_PAD_LEFT) ?></strong>
-    </div>
-    <p>Your ticket has been submitted successfully. Please save your Ticket ID — you'll need it to search or delete your ticket later.</p>
-    <div class="progress"><div class="progress-bar"></div></div>
-    <a href="index.html" class="home-btn">Back to Home →</a>
-  <?php else: ?>
-    <div class="icon">❌</div>
-    <div class="tag">Something went wrong</div>
-    <h1>Submission Failed</h1>
-    <p>There was a database error: <?= htmlspecialchars($error) ?></p>
-    <a href="send_ticket.html" class="home-btn">Try Again →</a>
-  <?php endif; ?>
-</div>
+
 </body>
 </html>
